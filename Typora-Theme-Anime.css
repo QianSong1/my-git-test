@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Typora Theme: Anime Sakuragi (樱木清风二次元浅色版 + 代码语法高亮)
+   ========================================================================== */
+
+:root {
+  /* 二次元青春色板 */
+  --bg-main: #fffaf8;             /* 暖樱奶白主背景 */
+  --bg-card: #fff2f7;             /* 浅樱粉引用/提示底色 */
+  --bg-code: #f7f9fc;             /* 清透代码框底色 */
+  --bg-hover: #fff5f9;            /* 悬停微粉底色 */
+  --bg-select: rgba(255, 126, 182, 0.22); /* 樱花选中高亮 */
+
+  --border-soft: #f3dce6;         /* 柔和粉边 */
+  --border-code: #e2e8f0;         /* 代码边框 */
+
+  --fg-main: #2f3542;             /* 正文深灰蓝 */
+  --fg-muted: #8395a7;            /* 注释灰蓝 */
+  --fg-title: #2d2a32;            /* 标题深炭色 */
+
+  --sakura-pink: #ff6b9d;         /* 樱花粉主色 */
+  --sakura-deep: #e04f82;         /* 深樱粉悬停/强调 */
+  --sky-blue: #38bdf8;            /* 晴空蓝副色 */
+  --sky-deep: #0284c7;            /* 深空蓝链接/边框 */
+  --star-purple: #a855f7;         /* 魔法星光紫 */
+  --mint-teal: #14b8a6;           /* 青春薄荷青 */
+  --sun-amber: #f59e0b;           /* 元气琥珀黄 */
+  --coral-red: #f43f5e;           /* 关键字/警示红 */
+
+  /* Typora 系统变量映射 */
+  --bg-color: var(--bg-main);
+  --text-color: var(--fg-main);
+  --primary-color: var(--sakura-pink);
+  --side-bar-bg-color: #fff5f8;
+  --active-file-bg-color: #ffe4ee;
+  --active-file-text-color: var(--sakura-deep);
+  --select-text-bg-color: var(--bg-select);
+}
+
+/* 基础页面排版 */
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--fg-main);
+  background-color: var(--bg-main);
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+}
+
+#write {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 36px 48px 110px;
+}
+
+/* 标题样式 */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: var(--fg-title);
+  margin-top: 1.65em;
+  margin-bottom: 0.75em;
+  line-height: 1.35;
+}
+
+h1 {
+  font-size: 1.9em;
+  color: var(--sakura-deep);
+  padding-bottom: 0.35em;
+  border-bottom: 2px solid var(--sakura-pink);
+}
+
+h1::before {
+  content: "✦ ";
+  color: var(--star-purple);
+}
+
+h2 {
+  font-size: 1.45em;
+  color: #3b3654;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+h2::before {
+  content: "✿ ";
+  color: var(--sakura-pink);
+}
+
+h3 {
+  font-size: 1.2em;
+  padding-left: 12px;
+  border-left: 4px solid var(--sky-blue);
+  color: var(--sky-deep);
+}
+
+h4 {
+  font-size: 1.06em;
+  color: var(--star-purple);
+}
+
+/* 段落与强调 */
+p {
+  margin: 0.85em 0;
+}
+
+strong {
+  color: var(--sakura-deep);
+  font-weight: 700;
+}
+
+em {
+  color: var(--star-purple);
+}
+
+mark {
+  background-color: #fef08a;
+  color: #2f3542;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* 链接 */
+a {
+  color: var(--sky-deep);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--sky-blue);
+}
+
+a:hover {
+  color: var(--sakura-deep);
+  border-bottom-color: var(--sakura-pink);
+  border-bottom-style: solid;
+}
+
+/* 引用块 (Blockquote) */
+blockquote {
+  margin: 1.15em 0;
+  padding: 12px 18px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--sakura-pink);
+  border-radius: 0 8px 8px 0;
+  color: #3f4656;
+  box-shadow: 0 2px 8px rgba(255, 107, 157, 0.06);
+}
+
+blockquote p {
+  margin: 0.4em 0;
+}
+
+/* 列表 */
+ul, ol {
+  padding-left: 1.6em;
+  margin: 0.6em 0;
+}
+
+li {
+  margin: 0.35em 0;
+}
+
+ul li::marker {
+  color: var(--sakura-pink);
+  content: "▸ ";
+  font-weight: 700;
+}
+
+ol li::marker {
+  color: var(--sky-deep);
+  font-weight: 600;
+}
+
+/* 复选框任务列表 */
+.md-task-list-item > input {
+  accent-color: var(--sakura-pink);
+}
+
+/* 行内代码 */
+code, tt {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+  font-size: 0.88em;
+  background-color: #fdf2f8;
+  color: #be185d;
+  padding: 2px 6px;
+  margin: 0 2px;
+  border-radius: 5px;
+  border: 1px solid #fbcfe8;
+}
+
+/* 表格美化 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25em 0;
+  font-size: 0.94em;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 2px 8px rgba(255, 107, 157, 0.05);
+}
+
+table thead tr {
+  background: linear-gradient(90deg, #ffe4ee 0%, #e0f2fe 100%);
+  color: #2d2a32;
+  font-weight: 600;
+}
+
+table th, table td {
+  border: 1px solid var(--border-soft);
+  padding: 9px 14px;
+  text-align: left;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #fff9fb;
+}
+
+table tbody tr:hover {
+  background-color: var(--bg-hover);
+}
+
+/* 分割线 */
+hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--sakura-pink), var(--sky-blue), transparent);
+  margin: 2.2em 0;
+  opacity: 0.55;
+  border-radius: 999px;
+}
+
+/* 标签块与胶囊标签（兼容 <div class="tag-block"> 与 <span class="tag">） */
+.tag-block {
+  display: block;
+  margin: 12px 0;
+  padding: 8px 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--sakura-pink);
+  border-radius: 8px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  margin: 2px 6px 2px 0;
+  font-size: 0.84em;
+  font-weight: 600;
+  line-height: 1.5;
+  border-radius: 999px;
+  background-color: #ffe4ee;
+  color: var(--sakura-deep);
+  border: 1px solid #fbcfe8;
+}
+
+.tag.red {
+  background-color: #ffe4e6;
+  color: #be123c;
+  border-color: #fecdd3;
+}
+
+.tag.blue {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border-color: #bae6fd;
+}
+
+.tag.amber {
+  background-color: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.tag.purple {
+  background-color: #f3e8ff;
+  color: #7e22ce;
+  border-color: #e9d5ff;
+}
+
+/* ==========================================================================
+   代码块容器与语法高亮 (CodeMirror)
+   ========================================================================== */
+
+.md-fences {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-code);
+  border-left: 4px solid var(--sky-blue);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 1.25em 0;
+  color: var(--fg-main);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+/* 代码块语言提示框 */
+.md-fences .code-tooltip {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  color: var(--sakura-deep);
+}
+
+/* 语法高亮配色 */
+.cm-s-inner .cm-keyword    { color: #db2777; font-weight: 600; }   /* 关键字：樱桃红 */
+.cm-s-inner .cm-atom       { color: #7c3aed; }                  /* 常量/布尔：紫罗兰 */
+.cm-s-inner .cm-number     { color: #0284c7; }                  /* 数字：晴空蓝 */
+.cm-s-inner .cm-def        { color: #9333ea; font-weight: 500; }  /* 定义名/表名/函数 */
+.cm-s-inner .cm-variable   { color: #2f3542; }                  /* 变量/字段 */
+.cm-s-inner .cm-variable-2 { color: #0369a1; }
+.cm-s-inner .cm-variable-3,
+.cm-s-inner .cm-type       { color: #d97706; font-weight: 500; }/* 数据类型：琥珀黄 */
+.cm-s-inner .cm-property   { color: #0284c7; }
+.cm-s-inner .cm-operator   { color: #e11d48; }                  /* 运算符 */
+.cm-s-inner .cm-comment    { color: #8395a7; font-style: italic; }/* 注释 */
+.cm-s-inner .cm-string     { color: #0d9488; }                  /* 字符串：薄荷青 */
+.cm-s-inner .cm-string-2   { color: #0891b2; }
+.cm-s-inner .cm-meta       { color: #7c3aed; }
+.cm-s-inner .cm-qualifier  { color: #d97706; }
+.cm-s-inner .cm-builtin    { color: #2563eb; }                  /* 内置函数 */
+.cm-s-inner .cm-bracket    { color: #64748b; }
+.cm-s-inner .cm-tag        { color: #db2777; }
+.cm-s-inner .cm-attribute  { color: #7c3aed; }
+.cm-s-inner .cm-error      { color: #ffffff; background-color: #e11d48; }
+
+/* 代码块选中与光标 */
+.cm-s-inner .CodeMirror-cursor {
+  border-left: 2px solid var(--sakura-pink);
+}
+
+.cm-s-inner div.CodeMirror-selected {
+  background: rgba(255, 107, 157, 0.2) !important;
+}

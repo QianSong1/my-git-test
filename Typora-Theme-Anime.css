@@ -150,25 +150,31 @@ blockquote p {
   margin: 0.4em 0;
 }
 
-/* 列表 */
-ul, ol {
+/* 列表（仅作用于正文 #write，避免污染侧边栏大纲） */
+#write ul,
+#write ol {
   padding-left: 1.6em;
   margin: 0.6em 0;
 }
 
-li {
+#write li {
   margin: 0.35em 0;
 }
 
-ul li::marker {
+#write ul li::marker {
   color: var(--sakura-pink);
   content: "▸ ";
   font-weight: 700;
 }
 
-ol li::marker {
+#write ol li::marker {
   color: var(--sky-deep);
   font-weight: 600;
+}
+
+/* 去掉侧边栏大纲中的 ::marker 三角 */
+#outline-content li::marker {
+  content: none !important;
 }
 
 /* 复选框任务列表 */
@@ -230,8 +236,8 @@ hr {
   border-radius: 999px;
 }
 
-/* 标签块与胶囊标签（兼容 <div class="tag-block"> 与 <span class="tag">） */
-.tag-block {
+/* 标签块与胶囊标签（提升 #write 优先级，兼容 <div class="tag-block"> 与 <span class="tag">） */
+#write .tag-block {
   display: block;
   margin: 12px 0;
   padding: 8px 14px;
@@ -241,7 +247,8 @@ hr {
   border-radius: 8px;
 }
 
-.tag {
+#write span.tag,
+#write code.tag {
   display: inline-block;
   padding: 2px 10px;
   margin: 2px 6px 2px 0;
@@ -252,27 +259,32 @@ hr {
   background-color: #ffe4ee;
   color: var(--sakura-deep);
   border: 1px solid #fbcfe8;
+  font-style: normal;
 }
 
-.tag.red {
+#write span.tag.red,
+#write code.tag.red {
   background-color: #ffe4e6;
   color: #be123c;
   border-color: #fecdd3;
 }
 
-.tag.blue {
+#write span.tag.blue,
+#write code.tag.blue {
   background-color: #e0f2fe;
   color: #0369a1;
   border-color: #bae6fd;
 }
 
-.tag.amber {
+#write span.tag.amber,
+#write code.tag.amber {
   background-color: #fef3c7;
   color: #b45309;
   border-color: #fde68a;
 }
 
-.tag.purple {
+#write span.tag.purple,
+#write code.tag.purple {
   background-color: #f3e8ff;
   color: #7e22ce;
   border-color: #e9d5ff;
